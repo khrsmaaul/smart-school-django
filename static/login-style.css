@@ -1,0 +1,243 @@
+/* --- Reset dasar --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito sans', sans-serif;
+}
+
+body, html {
+  height: 100%;
+  width: 100%;
+}
+
+/* --- Layout utama --- */
+.container {
+  display: flex;
+  height: 100%;
+}
+
+/* --- Kiri: gambar --- */
+.left {
+  flex: 3;
+  overflow: hidden;
+}
+.left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* biar gambarnya full cover */
+}
+
+/* --- Kanan: form --- */
+.right {
+  flex: 1;
+  background: linear-gradient(to bottom right, #ffffff, #fdf2ec);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 80px;
+}
+
+.right h1 {
+    display: flex;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #111;
+}
+
+/* --- Form --- */
+label {
+    font-weight: bold;
+}
+
+.form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Item form */
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.form-item label {
+  font-size: 0.9rem;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.form-icon {
+  position: absolute;
+  top: 44px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.form-item input {
+  width: 100%;
+  padding: 12px 15px 12px 40px; /* biar ada ruang buat icon */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-item input:focus {
+  border-color: var(--brand-secondary);
+}
+
+/* Checkbox */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-secondary); /* warna kotak checklist */
+}
+
+.checkbox label {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Tombol */
+.btn {
+  background: var(--brand-secondary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.btn a{
+  text-decoration: none;
+  color: white;
+}
+.btn:hover {
+  background: #ea580c;
+}
+
+/* animasi */
+/* Kondisi awal */
+.left img {
+  opacity: 0;
+  transform: translateX(-100px);
+  animation: slideInLeft 1s ease forwards;
+}
+
+.right h1 {
+  opacity: 0;
+  animation: fadeIn 1.2s ease forwards;
+  animation-delay: 0.5s;
+}
+
+.form-item,
+.checkbox,
+.btn {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: slideUp 0.8s ease forwards;
+}
+
+/* Biar muncul satu per satu */
+.form-item:nth-child(1) { animation-delay: 0.8s; } /* Email */
+.form-item:nth-child(2) { animation-delay: 1s; }   /* Password */
+.checkbox              { animation-delay: 1.2s; }
+.btn                   { animation-delay: 1.4s; }
+
+/* Keyframes */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-100px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ======================
+   RESPONSIVE DESIGN
+   ====================== */
+
+/* Tablet (max-width: 992px) */
+@media (max-width: 992px) {
+  .right {
+    padding: 0 40px; /* lebih kecil dari desktop */
+  }
+
+  .right h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* HP (max-width: 768px) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; /* stack: atas-bawah */
+  }
+
+  .left {
+    display: none; /* sembunyikan gambar biar fokus ke form */
+  }
+
+  .right {
+    flex: unset;
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px; /* padding lebih kecil */
+    justify-content: flex-start;
+  }
+
+  .right h1 {
+    margin-top: 60px;
+    font-size: 1.6rem;
+  }
+
+  .form-item input {
+    font-size: 0.9rem;
+    padding: 10px 12px 10px 38px;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}
+
+/* HP Kecil (max-width: 480px) */
+@media (max-width: 480px) {
+  .right h1 {
+    font-size: 1.4rem;
+  }
+
+  .form-item label {
+    font-size: 0.8rem;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+}
